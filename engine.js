@@ -53,12 +53,13 @@ function buildQuestions(kits) {
   };
 
   for (const [grade, count] of countBy("grade")) {
-    if (count >= 15) add("grade:" + grade, grade + "ですか？", (k) => k.grade === grade);
+    if (count >= 15 && grade !== "その他") {
+      add("grade:" + grade, grade + "ですか？", (k) => k.grade === grade);
+    }
   }
   for (const [scale, count] of countBy("scale")) {
     if (count >= 15) add("scale:" + scale, scale + "スケールですか？", (k) => k.scale === scale);
   }
-  add("scale:none", "スケール表記のないキットですか？", (k) => !k.scale);
   for (const [channel, count] of countBy("channel")) {
     if (count >= 15) add("channel:" + channel, channel + "の商品ですか？", (k) => k.channel === channel);
   }
@@ -69,7 +70,6 @@ function buildQuestions(kits) {
         (k) => k.series.includes(series));
     }
   }
-  add("series:none", "作品タグのない商品ですか？", (k) => k.series.length === 0);
   for (const price of [1000, 2000, 3000, 4000, 5000, 8000, 12000, 20000]) {
     add("price>=" + price, "定価は" + price.toLocaleString() + "円以上ですか？",
       (k) => k.price >= price);
