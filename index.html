@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ガンプラ・アキネーター 試作</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>ガンプラ・アキネーター</h1>
+  <p class="lead">思い浮かべたガンプラを、質問で当てます。候補は3,497件、商品属性だけで当てにいきます。</p>
+
+  <section class="panel" aria-live="polite">
+    <p id="status" class="status"></p>
+    <p id="question" class="question"></p>
+    <div id="answers" class="answers">
+      <button type="button" data-answer="yes">はい</button>
+      <button type="button" data-answer="no">いいえ</button>
+      <button type="button" data-answer="unknown">わからない</button>
+    </div>
+    <div id="result" class="result" hidden>
+      <p>思い浮かべたのは…</p>
+      <p id="resultName" class="result-name"></p>
+      <img id="resultImage" class="result-image" alt="" hidden>
+      <p id="resultMeta" class="result-meta"></p>
+      <div class="answers">
+        <button type="button" id="correctButton">当たってる</button>
+        <button type="button" id="wrongButton">違う、続けて</button>
+      </div>
+    </div>
+    <button type="button" id="restartButton" class="restart">最初から</button>
+  </section>
+
+  <section class="candidates">
+    <h2>候補の上位</h2>
+    <ol id="candidateList"></ol>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
