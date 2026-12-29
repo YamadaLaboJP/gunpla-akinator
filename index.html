@@ -3,30 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ガンプラ・アキネーター 試作</title>
+<title>ガンプラ・アキネーター</title>
+<meta name="description" content="思い浮かべたガンプラを質問で当てる。候補3,497件。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-  <h1>ガンプラ・アキネーター</h1>
-  <p class="lead">思い浮かべたガンプラを、質問で当てます。候補は3,497件。グレードや発売年だけでなく、機体の特徴やパイロットからも当てにいきます。</p>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>ガンプラ・アキネーター</h1>
+    </div>
+    <p class="lead">思い浮かべたガンプラを、質問で当てます。候補は3,497件。グレードや発売年だけでなく、機体の特徴やパイロットからも当てにいきます。</p>
+  </header>
 
   <section class="panel" aria-live="polite">
-    <p id="status" class="status"></p>
+    <div class="panel-head">
+      <p id="status" class="status"></p>
+      <span class="panel-code" aria-hidden="true">Q&amp;A</span>
+    </div>
     <p id="question" class="question"></p>
     <div id="answers" class="answers">
-      <button type="button" data-answer="yes">はい</button>
-      <button type="button" data-answer="no">いいえ</button>
-      <button type="button" data-answer="unknown">わからない</button>
+      <button type="button" data-answer="yes" class="answer-yes">はい</button>
+      <button type="button" data-answer="no" class="answer-no">いいえ</button>
+      <button type="button" data-answer="unknown" class="answer-unknown">わからない</button>
     </div>
     <div id="result" class="result" hidden>
-      <p>思い浮かべたのは…</p>
+      <p class="result-lead">思い浮かべたのは、これですか。</p>
       <p id="resultName" class="result-name"></p>
       <img id="resultImage" class="result-image" alt="" hidden>
       <p id="resultMeta" class="result-meta"></p>
       <div class="answers">
-        <button type="button" id="correctButton">当たってる</button>
-        <button type="button" id="wrongButton">違う、続けて</button>
+        <button type="button" id="correctButton" class="answer-yes">当たってる</button>
+        <button type="button" id="wrongButton" class="answer-no">違う、続けて</button>
       </div>
     </div>
     <button type="button" id="restartButton" class="restart">最初から</button>
@@ -36,6 +45,11 @@
     <h2>候補の上位</h2>
     <ol id="candidateList"></ol>
   </section>
+
+  <footer class="site-footer">
+    <p>候補データはバンダイ ホビーサイト公式商品一覧から収集。非公式のファンプロジェクトです。</p>
+    <p><a href="https://github.com/YamadaLaboJP/gunpla-akinator">GitHub</a></p>
+  </footer>
 </main>
 <script src="data.js"></script>
 <script src="engine.js"></script>
