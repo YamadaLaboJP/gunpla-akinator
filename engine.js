@@ -97,7 +97,11 @@ class Akinator {
         if (question.test(this.kits[i])) pYes += this.weights[i];
       }
       if (pYes < 0.02 || pYes > 0.98) continue;
-      const score = -(pYes * Math.log2(pYes) + (1 - pYes) * Math.log2(1 - pYes));
+      let score = -(pYes * Math.log2(pYes) + (1 - pYes) * Math.log2(1 - pYes));
+      // 発売年・価格の二分探索は当て感がないので割引く
+      if (question.id.startsWith("year>=") || question.id.startsWith("price>=")) {
+        score *= 0.55;
+      }
       if (score > bestScore) {
         bestScore = score;
         best = question;
