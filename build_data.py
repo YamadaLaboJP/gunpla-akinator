@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kits.json から遊べる版用の data.js を生成する。商品属性のみ。"""
+"""kits.json から遊べる版用の data.js を生成する。商品属性＋機体属性。"""
 import json
 import re
 from pathlib import Path
