@@ -88,8 +88,18 @@ def flags_of(kit):
     return flags
 
 
+def base_of(name):
+    s = name
+    s = re.sub(r"^(HGUC|HGBF|HGBD:?R?|HGCE|HGAC|HGFC|HG|RG|MG|PG|EG|RE/100|FULL MECHANICS|Figure-rise Standard|ＨＧ|ＭＧ|ＲＧ|ＰＧ|ENTRY GRADE)\s*", "", s)
+    s = re.sub(r"^1/\d+\s*", "", s)
+    s = re.sub(r"\(.*?\)|（.*?）|\[.*?\]|【.*?】", "", s)
+    s = re.sub(r"\s*(Ver\.Ka|クリアカラー.*)$", "", s)
+    return s.strip() or name
+
+
 def main():
     kits = json.loads((BASE / "kits.json").read_text())
+    mecha_attrs = json.loads((BASE / "mecha-attrs.json").read_text())
     rows = []
     for kit in kits:
         rows.append({
@@ -102,6 +112,7 @@ def main():
             "scale": scale_of(kit["name"]),
             "series": kit.get("series", []),
             "flags": flags_of(kit),
+            "mecha": mecha_attrs.get(base_of(kit["name"]), {}),
             "imageUrl": kit.get("imageUrl", ""),
             "url": kit.get("url", ""),
         })

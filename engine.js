@@ -19,6 +19,24 @@ const FLAG_QUESTIONS = [
   ["ship", "戦艦や艦船のキットですか？"],
 ];
 
+const MECHA_QUESTIONS = [
+  ["protagonist", "主人公が乗る機体ですか？"],
+  ["massProduction", "量産機ですか？"],
+  ["custom", "特定パイロットの専用機・カスタム機ですか？"],
+  ["enemySide", "敵側の機体ですか？"],
+  ["transform", "変形しますか？"],
+  ["combine", "合体しますか？"],
+  ["amphibious", "水陸両用ですか？"],
+  ["funnel", "ファンネルやビット等の遠隔兵器を使いますか？"],
+  ["monoeye", "モノアイですか？"],
+  ["horn", "頭に角やアンテナがありますか？"],
+  ["wings", "翼がありますか？"],
+  ["shield", "盾を持っていますか？"],
+  ["humanoid", "人型の機体ですか？"],
+  ["gundamType", "ガンダムタイプの機体ですか？"],
+  ["pilotFemale", "パイロットは女性ですか？"],
+];
+
 function buildQuestions(kits) {
   const questions = [];
   const add = (id, text, test) => questions.push({ id, text, test });
@@ -62,6 +80,24 @@ function buildQuestions(kits) {
   }
   for (const [flag, text] of FLAG_QUESTIONS) {
     add("flag:" + flag, text, (k) => k.flags.includes(flag));
+  }
+  for (const [attr, text] of MECHA_QUESTIONS) {
+    add("mecha:" + attr, text, (k) => k.mecha && k.mecha[attr] === true);
+  }
+  for (const color of ["白", "赤", "青", "緑", "黒", "金"]) {
+    add("color:" + color, "主に" + color + "い機体ですか？",
+      (k) => k.mecha && k.mecha.color === color);
+  }
+  const pilotCounts = new Map();
+  for (const kit of kits) {
+    const pilot = kit.mecha && kit.mecha.pilot;
+    if (pilot) pilotCounts.set(pilot, (pilotCounts.get(pilot) || 0) + 1);
+  }
+  for (const [pilot, count] of pilotCounts) {
+    if (count >= 12) {
+      add("pilot:" + pilot, "パイロットは" + pilot + "ですか？",
+        (k) => k.mecha && k.mecha.pilot === pilot);
+    }
   }
   return questions;
 }
